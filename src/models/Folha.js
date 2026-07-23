@@ -9,6 +9,11 @@ const Folha = sequelize.define(
       allowNull: false,
     },
 
+    competencia: {
+        type: DataTypes.STRING, // Geralmente é string, ex: "07/2026"
+        allowNull: false
+    },
+
     salarioBruto: {
       type: DataTypes.DECIMAL(10, 2),
       allowNull: false,

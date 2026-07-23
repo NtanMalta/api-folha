@@ -7,14 +7,22 @@ exports.criarFolha = async(req,res) =>{
 
         const {funcionarioId, salarioBruto} = req.body
 
-        const calculo = folhaService.calcularFolha(salarioBruto)
+        const calculo = await folhaService.calcularFolha(salarioBruto)
+
+        console.log("ESPIÃO - Valor do calculo:", calculo)
+
+        const dataAtual = new Date();
+        const mes = String(dataAtual.getMonth() + 1).padStart(2, '0');
+        const ano = dataAtual.getFullYear();
+        const competenciaAtual = `${mes}/${ano}`;
 
         const folha = await Folha.create({
             funcionarioId,
             salarioBruto,
             inss: calculo.inss,
             fgts: calculo.fgts,
-            salarioLiquido: calculo.salarioLiquido
+            salarioLiquido: calculo.salarioLiquido,
+            competencia: competenciaAtual
         })
 
         res.status(201).json(folha)

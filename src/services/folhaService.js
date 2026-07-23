@@ -3,11 +3,11 @@
         const fgts = salarioBruto * 0.08
         const salarioLiquido = salarioBruto - inss
 
-        return(
+        return{
         inss,
         fgts,
         salarioLiquido
-        )
+        }
     }
 
     
